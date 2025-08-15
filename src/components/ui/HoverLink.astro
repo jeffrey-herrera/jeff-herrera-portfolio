@@ -1,0 +1,90 @@
+---
+export interface Props {
+  href: string;
+  external?: boolean;
+  class?: string;
+}
+
+const { href, external = false, class: className = '' } = Astro.props;
+const isExternal = external || href.startsWith('http');
+---
+
+<a 
+  class={`hover-link ${className}`}
+  href={href}
+  target={isExternal ? '_blank' : undefined}
+  rel={isExternal ? 'noopener noreferrer' : undefined}
+>
+  <span class="hover-link__wrapper">
+    <span class="hover-link__text">
+      <slot />
+      {isExternal && <span class="hover-link__arrow">&nearr;</span>}
+    </span>
+    <span class="hover-link__hover">
+      <slot />
+      {isExternal && <span class="hover-link__arrow">&nearr;</span>}
+    </span>
+  </span>
+</a>
+
+<style>
+  .hover-link {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--color-foreground);
+    font-weight: var(--font-weight-normal);
+    vertical-align: baseline;
+    position: relative;
+  }
+
+  .hover-link__wrapper {
+    display: block;
+    overflow: hidden;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .hover-link__text,
+  .hover-link__hover {
+    display: block;
+    transition: transform 0.3s ease;
+    white-space: nowrap;
+  }
+
+  .hover-link__text {
+    color: inherit;
+    position: relative;
+  }
+
+  .hover-link__hover {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    color: var(--color-primary);
+  }
+
+  .hover-link:hover .hover-link__text {
+    transform: translateY(-100%);
+  }
+
+  .hover-link:hover .hover-link__hover {
+    transform: translateY(-100%);
+  }
+
+  .hover-link__arrow {
+    font-size: 0.6em;
+    top: 0.2em;
+    position: relative;
+    opacity: 0.8;
+    vertical-align: super;
+  }
+
+  /* Ensure superscripts work properly */
+  .hover-link :global(sup) {
+    font-size: 0.75em;
+    opacity: 0.6;
+    vertical-align: super;
+    line-height: 0;
+  }
+</style>

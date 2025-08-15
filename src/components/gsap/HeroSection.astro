@@ -1,0 +1,87 @@
+---
+import GSAPPanel from './GSAPPanel.astro';
+import Heading from '../ui/Heading.astro';
+import Text from '../ui/Text.astro';
+
+export interface Props {
+  title?: string;
+  subtitle?: string;
+  profileImage?: string;
+  class?: string;
+}
+
+const {
+  title = "NYC 🌍 based creative director",
+  subtitle = "shaping brand experiences across physical & digital.",
+  profileImage = "/images/profile.jpg",
+  class: className = '',
+  ...rest
+} = Astro.props;
+---
+
+<GSAPPanel background="light" class={`hero-section ${className}`} {...rest}>
+  <div class="hero-content">
+    <div class="hero-avatar">JH</div>
+    
+    <Heading level={1} size="xxxxl" class="hero-title">
+      {title}
+    </Heading>
+    
+    <Text size="xl" class="hero-subtitle">
+      {subtitle}
+    </Text>
+  </div>
+</GSAPPanel>
+
+<style>
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xl);
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .hero-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, 
+      rgb(var(--orange-500)) 0%, 
+      rgb(var(--orange-600)) 100%
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: var(--font-size-xxl);
+    font-weight: var(--font-weight-bold);
+    color: white;
+    margin-bottom: var(--space-lg);
+  }
+
+  :global(.hero-title) {
+    text-align: center;
+    line-height: var(--line-height-tight);
+    margin-bottom: var(--space-md);
+  }
+
+  :global(.hero-subtitle) {
+    text-align: center;
+    color: var(--color-muted-foreground);
+    max-width: 600px;
+  }
+
+  @media (max-width: 768px) {
+    .hero-avatar {
+      width: 80px;
+      height: 80px;
+      font-size: var(--font-size-xl);
+    }
+
+    .hero-content {
+      gap: var(--space-lg);
+    }
+  }
+</style>

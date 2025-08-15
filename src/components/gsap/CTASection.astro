@@ -1,0 +1,208 @@
+---
+import GSAPPanel from './GSAPPanel.astro';
+import Heading from '../ui/Heading.astro';
+import Text from '../ui/Text.astro';
+import Button from '../ui/Button.astro';
+
+export interface Props {
+  title?: string;
+  subtitle?: string;
+  leftText?: string;
+  rightText?: string;
+  instagramUrl?: string;
+  linkedinUrl?: string;
+  emailAddress?: string;
+  class?: string;
+}
+
+const {
+  title = "YOU REACHED THE END.",
+  subtitle = "LET'S MAKE IT A BEGINNING.",
+  leftText = "JEFF HERRERA",
+  rightText = "DESIGN DIRECTOR",
+  instagramUrl = "#",
+  linkedinUrl = "#", 
+  emailAddress = "mailto:hello@jeffherrera.com",
+  class: className = '',
+  ...rest
+} = Astro.props;
+---
+
+<GSAPPanel background="primary" class={`cta-section ${className}`} {...rest}>
+  <div class="cta-content">
+    <!-- Background decorative element -->
+    <div class="cta-decoration" aria-hidden="true">
+      <div class="flower-shape"></div>
+    </div>
+    
+    <!-- Main content -->
+    <div class="cta-text">
+      <Heading level={1} size="xxxxl" class="cta-title">
+        {title}
+      </Heading>
+      <Heading level={2} size="xxxxl" class="cta-subtitle">
+        {subtitle}
+      </Heading>
+    </div>
+    
+    <!-- Action buttons -->
+    <div class="cta-actions">
+      <Button href={instagramUrl} variant="secondary" size="lg">
+        Instagram →
+      </Button>
+      <Button href={linkedinUrl} variant="secondary" size="lg">
+        LinkedIn →
+      </Button>
+      <Button href={emailAddress} variant="secondary" size="lg">
+        E-mail →
+      </Button>
+    </div>
+    
+    <!-- Footer text -->
+    <div class="cta-footer">
+      <Text size="sm" class="cta-footer-text cta-footer-text--left">
+        {leftText}
+      </Text>
+      <Text size="sm" class="cta-footer-text cta-footer-text--right">
+        {rightText}
+      </Text>
+    </div>
+  </div>
+</GSAPPanel>
+
+<style>
+  .cta-content {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2xl);
+    min-height: 80vh;
+    padding: var(--space-4xl) 0;
+  }
+
+  .cta-decoration {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    opacity: 0.1;
+  }
+
+  .flower-shape {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, 
+      rgba(255, 255, 255, 0.3) 0%, 
+      rgba(255, 255, 255, 0.1) 50%, 
+      transparent 70%
+    );
+    border-radius: 50%;
+    position: relative;
+  }
+
+  .flower-shape::before,
+  .flower-shape::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    border-radius: inherit;
+  }
+
+  .flower-shape::before {
+    transform: rotate(45deg);
+  }
+
+  .flower-shape::after {
+    transform: rotate(-45deg);
+  }
+
+  .cta-text {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 900px;
+  }
+
+  :global(.cta-title),
+  :global(.cta-subtitle) {
+    color: var(--color-primary-foreground);
+    text-align: center;
+    line-height: var(--line-height-tight);
+    font-weight: var(--font-weight-bold);
+    margin: 0;
+  }
+
+  :global(.cta-title) {
+    margin-bottom: var(--space-md);
+  }
+
+  .cta-actions {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: var(--space-lg);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .cta-footer {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: var(--space-xl);
+  }
+
+  :global(.cta-footer-text) {
+    color: var(--color-primary-foreground);
+    opacity: 0.8;
+    font-weight: var(--font-weight-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* Responsive design */
+  @media (max-width: 768px) {
+    .cta-content {
+      gap: var(--space-xl);
+      padding: var(--space-2xl) 0;
+    }
+
+    .flower-shape {
+      width: 250px;
+      height: 250px;
+    }
+
+    .cta-actions {
+      flex-direction: column;
+      gap: var(--space-md);
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .cta-footer {
+      flex-direction: column;
+      gap: var(--space-sm);
+      text-align: center;
+    }
+
+    :global(.cta-footer-text--left),
+    :global(.cta-footer-text--right) {
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .cta-actions {
+      gap: var(--space-sm);
+    }
+  }
+</style>

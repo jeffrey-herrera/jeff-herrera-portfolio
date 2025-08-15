@@ -1,0 +1,229 @@
+/* ================================ */
+/* MODERN CSS RESET                 */
+/* ================================ */
+
+/* Use a more-intuitive box-sizing model */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Remove default margin */
+* {
+  margin: 0;
+}
+
+/* Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+/* Improve media defaults */
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Inherit fonts for form controls */
+input, button, textarea, select {
+  font: inherit;
+}
+
+/* Avoid text overflows */
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+/* Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+/* Create a root stacking context */
+#root, #__next {
+  isolation: isolate;
+}
+
+/* ================================ */
+/* CSS VARIABLES                    */
+/* ================================ */
+
+:root {
+  /* Color Palette - RGB values for flexibility */
+  --stone-50: 250 250 249;
+  --stone-100: 245 245 244;
+  --stone-200: 231 229 228;
+  --stone-300: 214 211 209;
+  --stone-400: 168 162 158;
+  --stone-500: 120 113 108;
+  --stone-600: 87 83 78;
+  --stone-700: 68 64 60;
+  --stone-800: 41 37 36;
+  --stone-900: 28 25 23;
+  --stone-950: 12 10 9;
+
+  --orange-50: 255 247 237;
+  --orange-100: 255 237 213;
+  --orange-200: 254 215 170;
+  --orange-300: 253 186 116;
+  --orange-400: 251 146 60;
+  --orange-500: 249 115 22;
+  --orange-600: 234 88 12;
+  --orange-700: 194 65 12;
+  --orange-800: 154 52 18;
+  --orange-900: 124 45 18;
+  --orange-950: 67 20 7;
+
+  /* Semantic Colors */
+  --color-background: rgb(var(--stone-50));
+  --color-foreground: rgb(var(--stone-900));
+  --color-muted: rgb(var(--stone-100));
+  --color-muted-foreground: rgb(var(--stone-400));
+  --color-border: rgb(var(--stone-200));
+  
+  --color-primary: rgb(var(--orange-500));
+  --color-primary-hover: rgb(var(--orange-600));
+  --color-primary-foreground: rgb(var(--stone-50));
+  
+  --color-accent: rgb(var(--stone-900));
+  --color-accent-foreground: rgb(var(--stone-50));
+
+  /* Typography */
+  --font-sans: 'Degular', system-ui, -apple-system, sans-serif;
+  --font-display: 'PPFragment', 'Degular', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Degular Mono', 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
+
+  /* Font Sizes - Fluid Typography */
+  --font-size-xs: clamp(0.75rem, 0.25vi + 0.6875rem, 0.875rem);      /* 11.25px - 13.125px */
+  --font-size-sm: clamp(0.875rem, 0.2917vi + 0.8rem, 1rem);          /* 13.125px - 15px */
+  --font-size-base: clamp(1rem, 0.3333vi + 0.9167rem, 1.1333rem);    /* 15px - 17px */
+  --font-size-md: clamp(1.25rem, 0.4167vi + 1.15rem, 1.5rem);       /* 18.75px - 22.5px */
+  --font-size-lg: clamp(1.5rem, 0.5vi + 1.375rem, 1.8333rem);       /* 22.5px - 27.5px */
+  --font-size-xl: clamp(2rem, 0.6667vi + 1.8333rem, 2.5rem);        /* 30px - 37.5px */
+  --font-size-xxl: clamp(2.6667rem, 0.8889vi + 2.4444rem, 3.3333rem); /* 40px - 50px */
+  --font-size-xxxl: clamp(3.5rem, 1.1667vi + 3.2083rem, 4.375rem);   /* 52.5px - 65.625px */
+  --font-size-xxxxl: clamp(4.6667rem, 1.5556vi + 4.2778rem, 5.8333rem); /* 70px - 87.5px */
+
+  /* Font Weights */
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-black: 900;
+
+  /* Line Heights */
+  --line-height-tight: 1.1;
+  --line-height-snug: 1.2;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.6;
+
+  /* Letter Spacing */
+  --letter-spacing-tight: -0.025em;
+  --letter-spacing-normal: 0em;
+
+  /* Spacing Scale */
+  --space-xs: 0.5rem;    /* 8px */
+  --space-sm: 1rem;      /* 16px */
+  --space-md: 1.5rem;    /* 24px */
+  --space-lg: 2rem;      /* 32px */
+  --space-xl: 3rem;      /* 48px */
+  --space-2xl: 4rem;     /* 64px */
+  --space-3xl: 6rem;     /* 96px */
+  --space-4xl: 8rem;     /* 128px */
+
+  /* Border Radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* Border Widths */
+  --border-width-0: 0;
+  --border-width-1: 1px;
+  --border-width-2: 2px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.3s ease;
+  --transition-bounce: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Container Sizes */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+}
+
+/* ================================ */
+/* BASE STYLES                      */
+/* ================================ */
+
+html {
+  font-size: 15px;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+  color: var(--color-foreground);
+  background-color: var(--color-background);
+  font-feature-settings: "ss02" on, "ss03" on, "liga" on, "clig" on;
+  font-variant-ligatures: common-ligatures;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  line-height: var(--line-height-snug);
+  font-weight: var(--font-weight-light);
+  letter-spacing: var(--letter-spacing-normal);
+  color: var(--color-foreground);
+  font-feature-settings: "liga" on, "clig" on;
+  font-variant-ligatures: common-ligatures;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Base button styles */
+button {
+  font-family: var(--font-sans);
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+button:focus-visible {
+  outline: var(--border-width-2) solid var(--color-primary);
+  outline-offset: var(--border-width-2);
+}
+
+/* Utility classes for layout (minimal set) */
+.container {
+  padding-left: var(--space-md);
+  padding-right: var(--space-md);
+}
+
+.container--sm { max-width: var(--container-sm); }
+.container--md { max-width: var(--container-md); }
+.container--xl { max-width: var(--container-xl); }
+
+@media (min-width: 768px) {
+  .container {
+    padding-left: var(--space-lg);
+    padding-right: var(--space-lg);
+  }
+}

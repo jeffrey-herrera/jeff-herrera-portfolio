@@ -1,0 +1,67 @@
+---
+export interface Props {
+  level?: 1 | 2 | 3 | 4 | 5 | 6;
+  size?: 'sm' | 'base' | 'md' | 'lg' | 'xl' | 'xxl' | 'xxxl' | 'xxxxl';
+  weight?: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | 'black';
+  class?: string;
+  [key: string]: any;
+}
+
+const { 
+  level = 1, 
+  size,
+  weight = 'light',
+  class: className = '',
+  ...rest 
+} = Astro.props;
+
+const Element = `h${level}` as keyof HTMLElementTagNameMap;
+
+const defaultSizes = {
+  1: 'xxxxl',
+  2: 'xxxl', 
+  3: 'xxl',
+  4: 'xl',
+  5: 'lg',
+  6: 'md'
+};
+
+const actualSize = size || defaultSizes[level];
+const classes = `heading heading--${actualSize} heading--${weight} ${className}`.trim();
+---
+
+<Element class={classes} {...rest}>
+  <slot />
+</Element>
+
+<style>
+  .heading {
+    font-family: var(--font-display);
+    color: var(--color-foreground);
+    line-height: var(--line-height-snug);
+    letter-spacing: var(--letter-spacing-tight);
+    font-feature-settings: "liga" on, "clig" on;
+    font-variant-ligatures: common-ligatures;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Sizes */
+  .heading--sm { font-size: var(--font-size-sm); }
+  .heading--base { font-size: var(--font-size-base); }
+  .heading--md { font-size: var(--font-size-md); }
+  .heading--lg { font-size: var(--font-size-lg); }
+  .heading--xl { font-size: var(--font-size-xl); }
+  .heading--xxl { font-size: var(--font-size-xxl); }
+  .heading--xxxl { font-size: var(--font-size-xxxl); }
+  .heading--xxxxl { font-size: var(--font-size-xxxxl); }
+
+  /* Weights */
+  .heading--light { font-weight: var(--font-weight-light); }
+  .heading--normal { font-weight: var(--font-weight-normal); }
+  .heading--medium { font-weight: var(--font-weight-medium); }
+  .heading--semibold { font-weight: var(--font-weight-semibold); }
+  .heading--bold { font-weight: var(--font-weight-bold); }
+  .heading--black { font-weight: var(--font-weight-black); }
+</style>

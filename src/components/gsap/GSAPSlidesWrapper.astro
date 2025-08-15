@@ -1,0 +1,80 @@
+---
+export interface Props {
+  class?: string;
+  [key: string]: any;
+}
+
+const { 
+  class: className = '',
+  ...rest 
+} = Astro.props;
+
+const classes = `slides-wrapper ${className}`.trim();
+---
+
+<div class={classes} {...rest}>
+  <slot />
+</div>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  // Register ScrollTrigger plugin
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Initialize GSAP scroll animations
+  function initGSAPPanels() {
+    const panels = gsap.utils.toArray(".gsap-panel");
+    
+    if (panels.length === 0) return;
+
+    // Remove the last panel from the loop (don't need it in the animation)
+    const animatedPanels = [...panels];
+    animatedPanels.pop();
+
+    animatedPanels.forEach((panel, i) => {
+      let tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: panel,
+          start: "bottom bottom",
+          pinSpacing: false,
+          pin: true,
+          scrub: true,
+          // Set the transformOrigin so that it's in the center vertically of the viewport 
+          // when the element's bottom hits the bottom of the viewport
+          onRefresh: () => gsap.set(panel, {
+            transformOrigin: "center " + (panel.offsetHeight - window.innerHeight / 2) + "px"
+          })
+        }
+      });
+      
+      tl.fromTo(panel, 1, 
+        { y: 0, rotate: 0, scale: 1, opacity: 1 }, 
+        { y: 0, rotateX: 0, scale: 0.5, opacity: 0.5 }, 
+        0
+      ).to(panel, 0.1, { opacity: 0 });
+    });
+  }
+
+  // Initialize when DOM is loaded
+  document.addEventListener('DOMContentLoaded', initGSAPPanels);
+  
+  // Re-initialize on navigation (for Astro page transitions)
+  document.addEventListener('astro:page-load', initGSAPPanels);
+</script>
+
+<style>
+  .slides-wrapper {
+    margin-top: 80px; /* Account for fixed header */
+    position: relative;
+  }
+
+  /* Ensure proper scrolling behavior */
+  :global(body) {
+    overflow-x: hidden;
+    overflow-y: scroll;
+    -webkit-overflow-scrolling: touch;
+    overflow-scrolling: touch;
+  }
+</style>

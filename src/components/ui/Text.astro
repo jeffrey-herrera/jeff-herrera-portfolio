@@ -1,0 +1,54 @@
+---
+export interface Props {
+  size?: 'xs' | 'sm' | 'base' | 'md' | 'lg' | 'xl';
+  weight?: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | 'black';
+  color?: 'default' | 'muted' | 'subtle';
+  as?: 'p' | 'span' | 'div';
+  class?: string;
+  [key: string]: any;
+}
+
+const { 
+  size = 'base',
+  weight = 'normal',
+  color = 'default',
+  as: Element = 'p',
+  class: className = '',
+  ...rest 
+} = Astro.props;
+
+const classes = `text text--${size} text--${weight} text--${color} ${className}`.trim();
+---
+
+<Element class={classes} {...rest}>
+  <slot />
+</Element>
+
+<style>
+  .text {
+    font-family: var(--font-sans);
+    line-height: var(--line-height-relaxed);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+
+  /* Sizes */
+  .text--xs { font-size: var(--font-size-xs); }
+  .text--sm { font-size: var(--font-size-sm); }
+  .text--base { font-size: var(--font-size-base); }
+  .text--md { font-size: var(--font-size-md); }
+  .text--lg { font-size: var(--font-size-lg); }
+  .text--xl { font-size: var(--font-size-xl); }
+
+  /* Weights */
+  .text--light { font-weight: var(--font-weight-light); }
+  .text--normal { font-weight: var(--font-weight-normal); }
+  .text--medium { font-weight: var(--font-weight-medium); }
+  .text--semibold { font-weight: var(--font-weight-semibold); }
+  .text--bold { font-weight: var(--font-weight-bold); }
+  .text--black { font-weight: var(--font-weight-black); }
+
+  /* Colors */
+  .text--default { color: var(--color-foreground); }
+  .text--muted { color: var(--color-muted-foreground); }
+  .text--subtle { color: var(--color-subtle); }
+</style>

@@ -1,0 +1,87 @@
+---
+export interface Props {
+  variant?: 'top' | 'bottom';
+  dots?: boolean;
+  color?: 'primary' | 'accent' | 'muted' | 'border' | 'background' | 'foreground';
+}
+
+const { variant = 'bottom', dots = false, color = 'primary' } = Astro.props;
+---
+
+<div class={`tab tab--${variant} tab--${color}`}>
+  {dots && (
+    <>
+      <div class="tab__dot tab__dot-left">
+      </div>
+      <div class="tab__dot tab__dot-right">
+      </div>
+    </>
+  )}
+</div>
+
+<style>
+  .tab {
+    width: 100%;
+    height: 16px;
+    position: relative;
+  }
+
+  /* Variant styles */
+  .tab--bottom {
+    border-radius: 0 0 16px 16px;
+  }
+
+  .tab--top {
+    border-radius: 16px 16px 0 0;
+  }
+
+  /* Color variants */
+  .tab--primary {
+    background-color: var(--color-primary);
+  }
+
+  .tab--accent {
+    background-color: var(--color-accent);
+  }
+
+  .tab--muted {
+    background-color: var(--color-muted);
+  }
+
+  .tab--border {
+    background-color: var(--color-border);
+  }
+
+  .tab--background {
+    background-color: var(--color-background);
+  }
+
+  .tab--foreground {
+    background-color: var(--color-foreground);
+  }
+
+  .tab__dot {
+    display: block;
+    width: 12px;
+    height: 12px;
+    border-radius: 9999px;
+    background-color: var(--color-background);
+    position: absolute;
+  }
+
+  .tab--bottom .tab__dot {
+    bottom: 12px;
+  }
+
+  .tab--top .tab__dot {
+    top: 12px;
+  }
+
+  .tab__dot-left {
+    left: 12px;
+  }
+
+  .tab__dot-right {
+    right: 12px;
+  }
+</style>

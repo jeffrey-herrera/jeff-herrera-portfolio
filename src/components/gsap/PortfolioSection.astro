@@ -1,0 +1,213 @@
+---
+import GSAPPanel from './GSAPPanel.astro';
+import Heading from '../ui/Heading.astro';
+import Text from '../ui/Text.astro';
+
+export interface Props {
+  sectionNumber?: string;
+  title: string;
+  layout?: 'brand' | 'physical' | 'digital';
+  projects?: Array<{
+    title: string;
+    image?: string;
+    size?: 'large' | 'small';
+  }>;
+  background?: 'light' | 'dark' | 'primary' | 'muted';
+  class?: string;
+}
+
+const {
+  sectionNumber = "01",
+  title,
+  layout = 'brand',
+  projects = [],
+  background = 'dark',
+  class: className = '',
+  ...rest
+} = Astro.props;
+
+// Default projects if none provided
+const defaultProjects = [
+  { title: "Name of Work", size: "large" },
+  { title: "Name of Work", size: "small" },
+  { title: "Name of Work", size: "small" },
+  { title: "Name of Work", size: "small" },
+  { title: "Name of Work", size: "small" }
+];
+
+const portfolioProjects = projects.length > 0 ? projects : defaultProjects;
+---
+
+<GSAPPanel background={background} class={`portfolio-section portfolio-section--${layout} ${className}`} {...rest}>
+  <div class="portfolio-content">
+    <div class="portfolio-header">
+      <span class="section-number">{sectionNumber}</span>
+      <Heading level={2} size="xxxl" class="portfolio-title">
+        {title}
+      </Heading>
+    </div>
+    
+    <div class={`portfolio-grid portfolio-grid--${layout}`}>
+      {portfolioProjects.map((project, index) => (
+        <div class={`portfolio-item portfolio-item--${project.size || 'small'}`}>
+          <div class="portfolio-item__image">
+            {project.image ? (
+              <img src={project.image} alt={project.title} />
+            ) : (
+              <div class="placeholder-image">
+                <span>830 × 412</span>
+              </div>
+            )}
+          </div>
+          <Text size="sm" class="portfolio-item__title">{project.title}</Text>
+        </div>
+      ))}
+    </div>
+  </div>
+</GSAPPanel>
+
+<style>
+  .portfolio-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xl);
+  }
+
+  .portfolio-header {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+  }
+
+  .section-number {
+    font-family: var(--font-display);
+    font-size: var(--font-size-lg);
+    color: rgb(var(--orange-500));
+    font-weight: var(--font-weight-medium);
+  }
+
+  :global(.portfolio-title) {
+    color: inherit;
+    text-align: left;
+    line-height: var(--line-height-tight);
+  }
+
+  .portfolio-grid {
+    display: grid;
+    gap: var(--space-md);
+    width: 100%;
+  }
+
+  /* Brand layout - large left, 4 small right */
+  .portfolio-grid--brand {
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .portfolio-grid--brand .portfolio-item--large {
+    grid-row: 1 / 3;
+  }
+
+  /* Physical layout - 2 small left, large center, small right */
+  .portfolio-grid--physical {
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .portfolio-grid--physical .portfolio-item--large {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+
+  /* Digital layout - 2 small left, large right */
+  .portfolio-grid--digital {
+    grid-template-columns: 1fr 1fr 2fr;
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .portfolio-grid--digital .portfolio-item--large {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+
+  .portfolio-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .portfolio-item__image {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background-color: var(--color-muted);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .portfolio-item__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .placeholder-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-muted-foreground);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-lg);
+  }
+
+  .portfolio-item--large .placeholder-image {
+    font-size: var(--font-size-xxl);
+  }
+
+  .portfolio-item--small .placeholder-image {
+    font-size: var(--font-size-sm);
+  }
+
+  :global(.portfolio-item__title) {
+    color: inherit;
+    text-align: left;
+    opacity: 0.8;
+  }
+
+  /* Responsive design */
+  @media (max-width: 1024px) {
+    .portfolio-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto;
+    }
+
+    .portfolio-grid--brand .portfolio-item--large,
+    .portfolio-grid--physical .portfolio-item--large,
+    .portfolio-grid--digital .portfolio-item--large {
+      grid-column: 1 / 3;
+      grid-row: auto;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .portfolio-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .portfolio-grid--brand .portfolio-item--large,
+    .portfolio-grid--physical .portfolio-item--large,
+    .portfolio-grid--digital .portfolio-item--large {
+      grid-column: 1;
+    }
+
+    .portfolio-header {
+      flex-direction: column;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+  }
+</style>

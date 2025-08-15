@@ -1,0 +1,55 @@
+---
+export interface Props {
+  background?: 'default' | 'muted' | 'dark';
+  spacing?: 'sm' | 'md' | 'lg';
+  class?: string;
+  [key: string]: any;
+}
+
+const { 
+  background = 'muted',
+  spacing = 'md',
+  class: className = '',
+  ...rest 
+} = Astro.props;
+
+const classes = `footer footer--${background} footer--${spacing} ${className}`.trim();
+---
+
+<footer class={classes} {...rest}>
+  <slot />
+</footer>
+
+<style>
+  .footer {
+    width: 100%;
+    border-top: var(--border-width-1) solid var(--color-border);
+  }
+
+  /* Background variants */
+  .footer--default {
+    background-color: var(--color-background);
+  }
+
+  .footer--muted {
+    background-color: var(--color-muted);
+  }
+
+  .footer--dark {
+    background-color: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+
+  /* Spacing variants */
+  .footer--sm {
+    padding: var(--space-lg) 0;
+  }
+
+  .footer--md {
+    padding: var(--space-xl) 0;
+  }
+
+  .footer--lg {
+    padding: var(--space-2xl) 0;
+  }
+</style>

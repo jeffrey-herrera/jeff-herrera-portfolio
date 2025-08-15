@@ -1,0 +1,925 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Heading from '../components/ui/Heading.astro';
+import Text from '../components/ui/Text.astro';
+import Button from '../components/ui/Button.astro';
+import Link from '../components/ui/Link.astro';
+import HoverLink from '../components/ui/HoverLink.astro';
+import GSAPSlidesWrapper from '../components/gsap/GSAPSlidesWrapper.astro';
+import GSAPPanel from '../components/gsap/GSAPPanel.astro';
+import HeroSection from '../components/gsap/HeroSection.astro';
+import PortfolioSection from '../components/gsap/PortfolioSection.astro';
+import CTASection from '../components/gsap/CTASection.astro';
+---
+
+<Layout 
+  title="Design System - Jeff Herrera"
+  description="Component library and design system reference for development"
+>
+  <div class="styleguide">
+    <!-- Quick Navigation -->
+    <nav class="styleguide__nav">
+      <div class="container">
+        <ul class="styleguide__nav-list">
+          <li><a href="#design-tokens">Design Tokens</a></li>
+          <li><a href="#components">Components</a></li>
+          <li><a href="#gsap-components">GSAP Components</a></li>
+          <li><a href="#layout-classes">Layout Classes</a></li>
+          <li><a href="#examples">Page Examples</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="container">
+      <!-- Header -->
+      <header class="styleguide__header">
+        <Heading level={1} size="xxxxl">Design System</Heading>
+        <Text size="lg" color="muted">
+          Component library, design tokens, and development reference for the Jeff Herrera portfolio project.
+        </Text>
+      </header>
+
+      <!-- Design Tokens -->
+      <section id="design-tokens" class="styleguide__section">
+        <Heading level={2} size="xxl">Design Tokens</Heading>
+        <Text size="md" color="muted">CSS custom properties available globally</Text>
+
+        <!-- Semantic Colors -->
+        <div class="token-group">
+          <Heading level={3} size="lg">Semantic Colors</Heading>
+          <div class="token-grid">
+            <div class="token-item">
+              <div class="color-swatch" style="background: var(--color-primary);"></div>
+              <code>--color-primary</code>
+              <span>Primary orange</span>
+            </div>
+            <div class="token-item">
+              <div class="color-swatch" style="background: var(--color-background);"></div>
+              <code>--color-background</code>
+              <span>Page background</span>
+            </div>
+            <div class="token-item">
+              <div class="color-swatch" style="background: var(--color-foreground);"></div>
+              <code>--color-foreground</code>
+              <span>Text color</span>
+            </div>
+            <div class="token-item">
+              <div class="color-swatch" style="background: var(--color-muted);"></div>
+              <code>--color-muted</code>
+              <span>Subtle background</span>
+            </div>
+            <div class="token-item">
+              <div class="color-swatch" style="background: var(--color-muted-foreground);"></div>
+              <code>--color-muted-foreground</code>
+              <span>Muted text</span>
+            </div>
+            <div class="token-item">
+              <div class="color-swatch" style="background: var(--color-border);"></div>
+              <code>--color-border</code>
+              <span>Border color</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Orange Palette -->
+        <div class="token-group">
+          <Heading level={3} size="lg">Orange Palette</Heading>
+          <div class="token-grid">
+            <div class="token-item">
+              <div class="color-swatch" style="background: rgb(var(--orange-50));"></div>
+              <code>--orange-50</code>
+              <span>Lightest orange</span>
+            </div>
+            <div class="token-item">
+              <div class="color-swatch" style="background: rgb(var(--orange-100));"></div>
+              <code>--orange-100</code>
+              <span>Very light orange</span>
+            </div>
+            <div class="token-item">
+              <div class="color-swatch" style="background: rgb(var(--orange-200));"></div>
+              <code>--orange-200</code>
+              <span>Light orange</span>
+            </div>
+            <div class="token-item">
+              <div class="color-swatch" style="background: rgb(var(--orange-300));"></div>
+              <code>--orange-300</code>
+              <span>Orange 300</span>
+            </div>
+            <div class="token-item">
+              <div class="color-swatch" style="background: rgb(var(--orange-400));"></div>
+              <code>--orange-400</code>
+              <span>Orange 400</span>
+            </div>
+            <div class="token-item">
+              <div class="color-swatch" style="background: rgb(var(--orange-500));"></div>
+              <code>--orange-500</code>
+              <span>Primary orange</span>
+            </div>
+            <div class="token-item">
+              <div class="color-swatch" style="background: rgb(var(--orange-600));"></div>
+              <code>--orange-600</code>
+              <span>Orange 600</span>
+            </div>
+            <div class="token-item">
+              <div class="color-swatch" style="background: rgb(var(--orange-700));"></div>
+              <code>--orange-700</code>
+              <span>Orange 700</span>
+            </div>
+            <div class="token-item">
+              <div class="color-swatch" style="background: rgb(var(--orange-800));"></div>
+              <code>--orange-800</code>
+              <span>Dark orange</span>
+            </div>
+            <div class="token-item">
+              <div class="color-swatch" style="background: rgb(var(--orange-900));"></div>
+              <code>--orange-900</code>
+              <span>Very dark orange</span>
+            </div>
+            <div class="token-item">
+              <div class="color-swatch" style="background: rgb(var(--orange-950));"></div>
+              <code>--orange-950</code>
+              <span>Darkest orange</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stone Palette -->
+        <div class="token-group">
+          <Heading level={3} size="lg">Stone Palette</Heading>
+          <div class="token-grid">
+            <div class="token-item">
+              <div class="color-swatch" style="background: rgb(var(--stone-50));"></div>
+              <code>--stone-50</code>
+              <span>Lightest stone</span>
+            </div>
+            <div class="token-item">
+              <div class="color-swatch" style="background: rgb(var(--stone-100));"></div>
+              <code>--stone-100</code>
+              <span>Very light stone</span>
+            </div>
+            <div class="token-item">
+              <div class="color-swatch" style="background: rgb(var(--stone-200));"></div>
+              <code>--stone-200</code>
+              <span>Light stone</span>
+            </div>
+            <div class="token-item">
+              <div class="color-swatch" style="background: rgb(var(--stone-300));"></div>
+              <code>--stone-300</code>
+              <span>Stone 300</span>
+            </div>
+            <div class="token-item">
+              <div class="color-swatch" style="background: rgb(var(--stone-400));"></div>
+              <code>--stone-400</code>
+              <span>Stone 400</span>
+            </div>
+            <div class="token-item">
+              <div class="color-swatch" style="background: rgb(var(--stone-500));"></div>
+              <code>--stone-500</code>
+              <span>Medium stone</span>
+            </div>
+            <div class="token-item">
+              <div class="color-swatch" style="background: rgb(var(--stone-600));"></div>
+              <code>--stone-600</code>
+              <span>Stone 600</span>
+            </div>
+            <div class="token-item">
+              <div class="color-swatch" style="background: rgb(var(--stone-700));"></div>
+              <code>--stone-700</code>
+              <span>Stone 700</span>
+            </div>
+            <div class="token-item">
+              <div class="color-swatch" style="background: rgb(var(--stone-800));"></div>
+              <code>--stone-800</code>
+              <span>Dark stone</span>
+            </div>
+            <div class="token-item">
+              <div class="color-swatch" style="background: rgb(var(--stone-900));"></div>
+              <code>--stone-900</code>
+              <span>Very dark stone</span>
+            </div>
+            <div class="token-item">
+              <div class="color-swatch" style="background: rgb(var(--stone-950));"></div>
+              <code>--stone-950</code>
+              <span>Darkest stone</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Typography -->
+        <div class="token-group">
+          <Heading level={3} size="lg">Typography</Heading>
+          <div class="token-list">
+            <div class="token-demo">
+              <span class="token-demo__example" style="font-size: var(--font-size-xxxxl);">Aa</span>
+              <div class="token-demo__info">
+                <code>--font-size-xxxxl</code>
+                <span>Hero headings</span>
+              </div>
+            </div>
+            <div class="token-demo">
+              <span class="token-demo__example" style="font-size: var(--font-size-xxl);">Aa</span>
+              <div class="token-demo__info">
+                <code>--font-size-xxl</code>
+                <span>Section headings</span>
+              </div>
+            </div>
+            <div class="token-demo">
+              <span class="token-demo__example" style="font-size: var(--font-size-lg);">Aa</span>
+              <div class="token-demo__info">
+                <code>--font-size-lg</code>
+                <span>Subheadings</span>
+              </div>
+            </div>
+            <div class="token-demo">
+              <span class="token-demo__example" style="font-size: var(--font-size-base);">Aa</span>
+              <div class="token-demo__info">
+                <code>--font-size-base</code>
+                <span>Body text</span>
+              </div>
+            </div>
+            <div class="token-demo">
+              <span class="token-demo__example" style="font-size: var(--font-size-sm);">Aa</span>
+              <div class="token-demo__info">
+                <code>--font-size-sm</code>
+                <span>Small text</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spacing -->
+        <div class="token-group">
+          <Heading level={3} size="lg">Spacing</Heading>
+          <div class="token-list">
+            <div class="token-demo">
+              <div class="spacing-demo" style="width: var(--space-xs); height: var(--space-xs);"></div>
+              <div class="token-demo__info">
+                <code>--space-xs</code>
+                <span>8px</span>
+              </div>
+            </div>
+            <div class="token-demo">
+              <div class="spacing-demo" style="width: var(--space-sm); height: var(--space-sm);"></div>
+              <div class="token-demo__info">
+                <code>--space-sm</code>
+                <span>16px</span>
+              </div>
+            </div>
+            <div class="token-demo">
+              <div class="spacing-demo" style="width: var(--space-md); height: var(--space-md);"></div>
+              <div class="token-demo__info">
+                <code>--space-md</code>
+                <span>24px</span>
+              </div>
+            </div>
+            <div class="token-demo">
+              <div class="spacing-demo" style="width: var(--space-lg); height: var(--space-lg);"></div>
+              <div class="token-demo__info">
+                <code>--space-lg</code>
+                <span>32px</span>
+              </div>
+            </div>
+            <div class="token-demo">
+              <div class="spacing-demo" style="width: var(--space-xl); height: var(--space-xl);"></div>
+              <div class="token-demo__info">
+                <code>--space-xl</code>
+                <span>48px</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Components -->
+      <section id="components" class="styleguide__section">
+        <Heading level={2} size="xxl">Components</Heading>
+        <Text size="md" color="muted">Reusable Astro components with props and usage examples</Text>
+
+        <!-- Heading Component -->
+        <div class="component-docs">
+          <Heading level={3} size="lg">Heading</Heading>
+          <Text size="sm" color="muted">Typography component for all heading levels</Text>
+          
+          <div class="component-example">
+            <Heading level={1} size="xxl">Page Title</Heading>
+            <Heading level={2} size="lg">Section Title</Heading>
+            <Heading level={3} size="md">Subsection</Heading>
+          </div>
+
+          <div class="component-code">
+            <h4>Usage</h4>
+            <pre><code>&lt;Heading level={1} size="xxl"&gt;Page Title&lt;/Heading&gt;
+&lt;Heading level={2} size="lg"&gt;Section Title&lt;/Heading&gt;
+&lt;Heading level={3} size="md"&gt;Subsection&lt;/Heading&gt;</code></pre>
+            
+            <h4>Props</h4>
+            <ul class="props-list">
+              <li><code>level</code>: 1-6 (semantic heading level)</li>
+              <li><code>size</code>: 'sm' | 'base' | 'md' | 'lg' | 'xl' | 'xxl' | 'xxxl' | 'xxxxl'</li>
+              <li><code>weight</code>: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | 'black'</li>
+              <li><code>class</code>: Additional CSS classes</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Text Component -->
+        <div class="component-docs">
+          <Heading level={3} size="lg">Text</Heading>
+          <Text size="sm" color="muted">Text component with size, weight, and color variants</Text>
+          
+          <div class="component-example">
+            <Text size="xl">Large text for introductions</Text>
+            <Text size="base">Regular body text</Text>
+            <Text size="sm" color="muted">Small muted text</Text>
+          </div>
+
+          <div class="component-code">
+            <h4>Usage</h4>
+            <pre><code>&lt;Text size="xl"&gt;Large text&lt;/Text&gt;
+&lt;Text size="base"&gt;Regular body text&lt;/Text&gt;
+&lt;Text size="sm" color="muted"&gt;Small muted text&lt;/Text&gt;</code></pre>
+            
+            <h4>Props</h4>
+            <ul class="props-list">
+              <li><code>size</code>: 'xs' | 'sm' | 'base' | 'md' | 'lg' | 'xl'</li>
+              <li><code>weight</code>: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | 'black'</li>
+              <li><code>color</code>: 'default' | 'muted' | 'subtle'</li>
+              <li><code>as</code>: 'p' | 'span' | 'div' (HTML element)</li>
+              <li><code>class</code>: Additional CSS classes</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Button Component -->
+        <div class="component-docs">
+          <Heading level={3} size="lg">Button</Heading>
+          <Text size="sm" color="muted">Interactive button component with variants and sizes</Text>
+          
+          <div class="component-example">
+            <div style="display: flex; gap: var(--space-md); flex-wrap: wrap;">
+              <Button variant="primary">Primary Button</Button>
+              <Button variant="secondary">Secondary Button</Button>
+              <Button variant="ghost">Ghost Button</Button>
+            </div>
+            <div style="display: flex; gap: var(--space-md); margin-top: var(--space-md); flex-wrap: wrap;">
+              <Button size="sm">Small</Button>
+              <Button size="md">Medium</Button>
+              <Button size="lg">Large</Button>
+            </div>
+          </div>
+
+          <div class="component-code">
+            <h4>Usage</h4>
+            <pre><code>&lt;Button variant="primary"&gt;Primary Button&lt;/Button&gt;
+&lt;Button variant="secondary"&gt;Secondary Button&lt;/Button&gt;
+&lt;Button variant="ghost"&gt;Ghost Button&lt;/Button&gt;
+
+&lt;!-- As link --&gt;
+&lt;Button href="/about" variant="primary"&gt;About Page&lt;/Button&gt;</code></pre>
+            
+            <h4>Props</h4>
+            <ul class="props-list">
+              <li><code>variant</code>: 'primary' | 'secondary' | 'ghost'</li>
+              <li><code>size</code>: 'sm' | 'md' | 'lg'</li>
+              <li><code>href</code>: URL (renders as link when provided)</li>
+              <li><code>class</code>: Additional CSS classes</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Link Component -->
+        <div class="component-docs">
+          <Heading level={3} size="lg">Link</Heading>
+          <Text size="sm" color="muted">Styled link component with variants and external link detection</Text>
+          
+          <div class="component-example">
+            <div style="display: flex; gap: var(--space-lg); flex-wrap: wrap;">
+              <Link href="/">Default Link</Link>
+              <Link href="/" variant="muted">Muted Link</Link>
+              <Link href="/" variant="underlined">Underlined Link</Link>
+              <Link href="https://example.com" external>External Link</Link>
+            </div>
+          </div>
+
+          <div class="component-code">
+            <h4>Usage</h4>
+            <pre><code>&lt;Link href="/"&gt;Default Link&lt;/Link&gt;
+&lt;Link href="/" variant="muted"&gt;Muted Link&lt;/Link&gt;
+&lt;Link href="/" variant="underlined"&gt;Underlined Link&lt;/Link&gt;
+&lt;Link href="https://example.com" external&gt;External Link&lt;/Link&gt;</code></pre>
+            
+            <h4>Props</h4>
+            <ul class="props-list">
+              <li><code>href</code>: URL (required)</li>
+              <li><code>variant</code>: 'default' | 'muted' | 'underlined'</li>
+              <li><code>external</code>: Boolean (auto-detected for http links)</li>
+              <li><code>class</code>: Additional CSS classes</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- HoverLink Component -->
+        <div class="component-docs">
+          <Heading level={3} size="lg">HoverLink</Heading>
+          <Text size="sm" color="muted">Link with sliding text animation on hover</Text>
+          
+          <div class="component-example">
+            <div style="display: flex; gap: var(--space-lg); flex-wrap: wrap;">
+              <HoverLink href="/" text="Portfolio" />
+              <HoverLink href="/about" text="About Me" />
+              <HoverLink href="/work" text="My Work" hoverText="See Projects" />
+            </div>
+          </div>
+
+          <div class="component-code">
+            <h4>Usage</h4>
+            <pre><code>&lt;HoverLink href="/" text="Portfolio" /&gt;
+&lt;HoverLink href="/about" text="About Me" /&gt;
+&lt;HoverLink href="/work" text="My Work" hoverText="See Projects" /&gt;</code></pre>
+            
+            <h4>Props</h4>
+            <ul class="props-list">
+              <li><code>href</code>: URL (required)</li>
+              <li><code>text</code>: Display text (required)</li>
+              <li><code>hoverText</code>: Text shown on hover (optional)</li>
+              <li><code>external</code>: Boolean (auto-detected for http links)</li>
+              <li><code>class</code>: Additional CSS classes</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Layout Classes -->
+      <section id="layout-classes" class="styleguide__section">
+        <Heading level={2} size="xxl">Layout Classes</Heading>
+        <Text size="md" color="muted">CSS utility classes for common layout patterns</Text>
+
+        <div class="layout-docs">
+          <Heading level={3} size="lg">Container</Heading>
+          <Text size="sm" color="muted">Responsive container with max-width and padding</Text>
+          
+          <div class="layout-example">
+            <div class="container-demo">
+              <div class="container">Default Container (1024px max)</div>
+            </div>
+            <div class="container-demo">
+              <div class="container container--sm">Small Container (640px max)</div>
+            </div>
+            <div class="container-demo">
+              <div class="container container--xl">Large Container (1280px max)</div>
+            </div>
+          </div>
+
+          <div class="layout-code">
+            <h4>Usage</h4>
+            <pre><code>&lt;div class="container"&gt;Default container&lt;/div&gt;
+&lt;div class="container container--sm"&gt;Small container&lt;/div&gt;
+&lt;div class="container container--xl"&gt;Large container&lt;/div&gt;</code></pre>
+            
+            <h4>Classes Available</h4>
+            <ul class="props-list">
+              <li><code>.container</code>: Default container (1024px max)</li>
+              <li><code>.container--sm</code>: Small container (640px max)</li>
+              <li><code>.container--md</code>: Medium container (768px max)</li>
+              <li><code>.container--xl</code>: Large container (1280px max)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- GSAP Components -->
+      <section id="gsap-components" class="styleguide__section">
+        <Heading level={2} size="xxl">GSAP Components</Heading>
+        <Text size="md" color="muted">Animated scroll sections with GSAP ScrollTrigger</Text>
+
+        <!-- GSAP Panel Component -->
+        <div class="component-docs">
+          <Heading level={3} size="lg">GSAPPanel</Heading>
+          <Text size="sm" color="muted">Base panel component with scroll animations and background variants</Text>
+          
+          <div class="component-code">
+            <h4>Usage</h4>
+            <pre><code>&lt;GSAPPanel background="dark" minHeight="screen"&gt;
+  &lt;Heading level={2}&gt;Panel Content&lt;/Heading&gt;
+&lt;/GSAPPanel&gt;</code></pre>
+            
+            <h4>Props</h4>
+            <ul class="props-list">
+              <li><code>background</code>: 'light' | 'dark' | 'primary' | 'muted'</li>
+              <li><code>minHeight</code>: 'screen' | 'auto' | string</li>
+              <li><code>scrollable</code>: Boolean (makes panel 300vh tall with scroll)</li>
+              <li><code>class</code>: Additional CSS classes</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Hero Section Component -->
+        <div class="component-docs">
+          <Heading level={3} size="lg">HeroSection</Heading>
+          <Text size="sm" color="muted">Landing page hero with avatar, title, and subtitle</Text>
+          
+          <div class="component-code">
+            <h4>Usage</h4>
+            <pre><code>&lt;HeroSection 
+  title="NYC 🌍 based creative director"
+  subtitle="shaping brand experiences across physical &amp; digital."
+/&gt;</code></pre>
+            
+            <h4>Props</h4>
+            <ul class="props-list">
+              <li><code>title</code>: Main hero title text</li>
+              <li><code>subtitle</code>: Hero subtitle text</li>
+              <li><code>profileImage</code>: Path to profile image (optional)</li>
+              <li><code>class</code>: Additional CSS classes</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Portfolio Section Component -->
+        <div class="component-docs">
+          <Heading level={3} size="lg">PortfolioSection</Heading>
+          <Text size="sm" color="muted">Portfolio grid section with different layouts</Text>
+          
+          <div class="component-code">
+            <h4>Usage</h4>
+            <pre><code>&lt;PortfolioSection 
+  sectionNumber="01"
+  title="Brand"
+  layout="brand"
+  background="dark"
+  projects={[
+    { title: "Project Name", size: "large" },
+    { title: "Project Name", size: "small" }
+  ]}
+/&gt;</code></pre>
+            
+            <h4>Props</h4>
+            <ul class="props-list">
+              <li><code>sectionNumber</code>: Section number display (e.g., "01")</li>
+              <li><code>title</code>: Section title (required)</li>
+              <li><code>layout</code>: 'brand' | 'physical' | 'digital'</li>
+              <li><code>background</code>: 'light' | 'dark' | 'primary' | 'muted'</li>
+              <li><code>projects</code>: Array of project objects</li>
+              <li><code>class</code>: Additional CSS classes</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- CTA Section Component -->
+        <div class="component-docs">
+          <Heading level={3} size="lg">CTASection</Heading>
+          <Text size="sm" color="muted">Call-to-action section with decorative background</Text>
+          
+          <div class="component-code">
+            <h4>Usage</h4>
+            <pre><code>&lt;CTASection 
+  title="YOU REACHED THE END."
+  subtitle="LET'S MAKE IT A BEGINNING."
+  instagramUrl="https://instagram.com/username"
+  linkedinUrl="https://linkedin.com/in/username"
+  emailAddress="mailto:hello@example.com"
+/&gt;</code></pre>
+            
+            <h4>Props</h4>
+            <ul class="props-list">
+              <li><code>title</code>: Main CTA title</li>
+              <li><code>subtitle</code>: CTA subtitle</li>
+              <li><code>leftText</code>: Footer left text</li>
+              <li><code>rightText</code>: Footer right text</li>
+              <li><code>instagramUrl</code>: Instagram link</li>
+              <li><code>linkedinUrl</code>: LinkedIn link</li>
+              <li><code>emailAddress</code>: Email address</li>
+              <li><code>class</code>: Additional CSS classes</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- GSAP Slides Wrapper -->
+        <div class="component-docs">
+          <Heading level={3} size="lg">GSAPSlidesWrapper</Heading>
+          <Text size="sm" color="muted">Wrapper component that handles GSAP scroll animations</Text>
+          
+          <div class="component-code">
+            <h4>Usage</h4>
+            <pre><code>&lt;GSAPSlidesWrapper&gt;
+  &lt;HeroSection /&gt;
+  &lt;PortfolioSection title="Brand" layout="brand" /&gt;
+  &lt;PortfolioSection title="Physical" layout="physical" /&gt;
+  &lt;PortfolioSection title="Digital" layout="digital" /&gt;
+  &lt;CTASection /&gt;
+&lt;/GSAPSlidesWrapper&gt;</code></pre>
+            
+            <h4>Notes</h4>
+            <ul class="props-list">
+              <li>Automatically initializes GSAP ScrollTrigger animations</li>
+              <li>Each child panel will animate on scroll</li>
+              <li>Last panel won't be animated (end state)</li>
+              <li>Handles Astro page transitions</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Page Examples -->
+      <section id="examples" class="styleguide__section">
+        <Heading level={2} size="xxl">Page Examples</Heading>
+        <Text size="md" color="muted">Common page patterns and component combinations</Text>
+
+        <div class="example-docs">
+          <Heading level={3} size="lg">Landing Page Header</Heading>
+          <div class="example-code">
+            <pre><code>&lt;header class="page-header"&gt;
+  &lt;div class="page-header__brand"&gt;
+    &lt;Text size="lg" weight="bold"&gt;Jeff Herrera | Design Director&lt;/Text&gt;
+  &lt;/div&gt;
+  &lt;nav class="page-header__nav"&gt;
+    &lt;Link href="/"&gt;Work™&lt;/Link&gt;
+    &lt;Link href="/about"&gt;About&lt;/Link&gt;
+    &lt;Link href="/playground"&gt;Playground™&lt;/Link&gt;
+  &lt;/nav&gt;
+  &lt;div class="page-header__meta"&gt;
+    &lt;Text size="sm"&gt;NYC | 05:48:23 PM&lt;/Text&gt;
+  &lt;/div&gt;
+&lt;/header&gt;</code></pre>
+          </div>
+
+          <Heading level={3} size="lg">Hero Section</Heading>
+          <div class="example-code">
+            <pre><code>&lt;section class="hero"&gt;
+  &lt;div class="hero__avatar"&gt;JH&lt;/div&gt;
+  &lt;Heading level={1} size="xxxxl" class="hero__title"&gt;
+    NYC 🌍 based creative director
+  &lt;/Heading&gt;
+  &lt;Text size="xl" class="hero__subtitle"&gt;
+    shaping brand experiences across physical &amp; digital.
+  &lt;/Text&gt;
+&lt;/section&gt;</code></pre>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .styleguide {
+    padding-top: var(--space-2xl);
+  }
+
+  .styleguide__nav {
+    background-color: var(--color-muted);
+    padding: var(--space-lg) 0;
+    margin-bottom: var(--space-4xl);
+    border-bottom: var(--border-width-1) solid var(--color-border);
+    position: sticky;
+    top: 80px;
+    z-index: 10;
+  }
+
+  .styleguide__nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: var(--space-xl);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .styleguide__nav-list a {
+    text-decoration: none;
+    color: var(--color-muted-foreground);
+    font-weight: var(--font-weight-medium);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    transition: var(--transition-base);
+  }
+
+  .styleguide__nav-list a:hover {
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+
+  .styleguide__header {
+    text-align: center;
+    margin-bottom: var(--space-4xl);
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .styleguide__section {
+    margin-bottom: var(--space-4xl);
+    padding-bottom: var(--space-4xl);
+    border-bottom: var(--border-width-1) solid var(--color-border);
+  }
+
+  .styleguide__section:last-child {
+    border-bottom: none;
+  }
+
+  /* Token Documentation */
+  .token-group {
+    margin: var(--space-xl) 0;
+  }
+
+  .token-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+  }
+
+  .token-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-md);
+    background: var(--color-muted);
+    border-radius: var(--radius-md);
+  }
+
+  .color-swatch {
+    height: 60px;
+    border-radius: var(--radius-sm);
+    border: var(--border-width-1) solid var(--color-border);
+  }
+
+  .token-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+  }
+
+  .token-demo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    background: var(--color-muted);
+    border-radius: var(--radius-md);
+  }
+
+  .token-demo__example {
+    font-family: var(--font-display);
+    color: var(--color-foreground);
+  }
+
+  .token-demo__info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .spacing-demo {
+    background: var(--color-primary);
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+  }
+
+  /* Component Documentation */
+  .component-docs {
+    margin: var(--space-xl) 0;
+    padding: var(--space-xl);
+    background: var(--color-muted);
+    border-radius: var(--radius-lg);
+  }
+
+  .component-example {
+    margin: var(--space-lg) 0;
+    padding: var(--space-lg);
+    background: var(--color-background);
+    border-radius: var(--radius-md);
+    border: var(--border-width-1) solid var(--color-border);
+  }
+
+  .component-code {
+    margin-top: var(--space-lg);
+  }
+
+  .component-code h4 {
+    font-family: var(--font-sans);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+    margin: var(--space-md) 0 var(--space-sm) 0;
+    color: var(--color-foreground);
+  }
+
+  .component-code pre {
+    background: var(--color-background);
+    padding: var(--space-md);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    border: var(--border-width-1) solid var(--color-border);
+  }
+
+  .props-list {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-sm) 0;
+  }
+
+  .props-list li {
+    padding: var(--space-xs) 0;
+    font-size: var(--font-size-sm);
+  }
+
+  .props-list code {
+    background: var(--color-background);
+    padding: var(--space-xs);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-primary);
+  }
+
+  /* Layout Documentation */
+  .layout-docs {
+    margin: var(--space-xl) 0;
+    padding: var(--space-xl);
+    background: var(--color-muted);
+    border-radius: var(--radius-lg);
+  }
+
+  .layout-example {
+    margin: var(--space-lg) 0;
+  }
+
+  .container-demo {
+    margin: var(--space-md) 0;
+    background: var(--color-background);
+    padding: var(--space-sm);
+    border-radius: var(--radius-md);
+  }
+
+  .container-demo > div {
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+    padding: var(--space-md);
+    text-align: center;
+    border-radius: var(--radius-sm);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .layout-code {
+    margin-top: var(--space-lg);
+  }
+
+  .layout-code h4 {
+    font-family: var(--font-sans);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+    margin: var(--space-md) 0 var(--space-sm) 0;
+    color: var(--color-foreground);
+  }
+
+  .layout-code pre {
+    background: var(--color-background);
+    padding: var(--space-md);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    border: var(--border-width-1) solid var(--color-border);
+  }
+
+  /* Example Documentation */
+  .example-docs {
+    margin: var(--space-xl) 0;
+  }
+
+  .example-code {
+    margin: var(--space-md) 0;
+  }
+
+  .example-code pre {
+    background: var(--color-muted);
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    border: var(--border-width-1) solid var(--color-border);
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .styleguide__nav-list {
+      flex-direction: column;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .token-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .component-docs,
+    .layout-docs {
+      padding: var(--space-md);
+    }
+  }
+</style>

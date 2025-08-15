@@ -1,0 +1,124 @@
+---
+export interface Props {
+  href: string;
+  variant?: 'default' | 'muted' | 'underlined';
+  external?: boolean;
+  class?: string;
+  [key: string]: any;
+}
+
+const { 
+  href, 
+  variant = 'default', 
+  external = false,
+  class: className = '',
+  ...rest 
+} = Astro.props;
+
+const isExternal = external || href.startsWith('http');
+const linkClasses = `link-base link-${variant} ${isExternal ? 'link-external' : ''} ${className}`;
+---
+
+<a 
+  href={href}
+  target={isExternal ? '_blank' : undefined}
+  rel={isExternal ? 'noopener noreferrer' : undefined}
+  class={linkClasses}
+  {...rest}
+>
+  <slot />
+  {isExternal && (
+    <svg class="external-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  )}
+</a>
+
+<style>
+  .link-base {
+    text-decoration: none;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  /* Default Link - Orange 500 with hover effect */
+  .link-default {
+    color: rgb(var(--orange-500));
+    font-weight: 500;
+  }
+
+  .link-default:hover {
+    color: rgb(var(--orange-600));
+    transform: translateY(-1px);
+  }
+
+  /* Muted Link - Stone 700 with subtle styling to distinguish from body text */
+  .link-muted {
+    color: rgb(var(--stone-700));
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-color: rgb(var(--stone-400));
+  }
+
+  .link-muted:hover {
+    color: rgb(var(--stone-800));
+    text-decoration-color: rgb(var(--stone-500));
+    transform: translateY(-1px);
+  }
+
+  /* Underlined Link - Stone 900 with orange underline */
+  .link-underlined {
+    color: rgb(var(--stone-900));
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: rgb(var(--orange-500));
+    font-weight: 400;
+  }
+
+  .link-underlined:hover {
+    color: rgb(var(--orange-500));
+    text-decoration-color: rgb(var(--orange-600));
+    transform: translateY(-1px);
+  }
+
+  /* External Link Arrow */
+  .external-arrow {
+    width: 0.75em;
+    height: 0.75em;
+    opacity: 0.8;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .link-base:hover .external-arrow {
+    opacity: 1;
+    transform: translate(1px, -1px);
+  }
+
+  /* Focus states for accessibility */
+  .link-base:focus {
+    outline: 2px solid rgb(var(--orange-500));
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Dark mode adjustments */
+  @media (prefers-color-scheme: dark) {
+    .link-muted {
+      color: rgb(var(--stone-300));
+      text-decoration-color: rgb(var(--stone-500));
+    }
+    
+    .link-muted:hover {
+      color: rgb(var(--stone-200));
+      text-decoration-color: rgb(var(--stone-400));
+    }
+    
+    .link-underlined {
+      color: rgb(var(--stone-50));
+    }
+  }
+</style>

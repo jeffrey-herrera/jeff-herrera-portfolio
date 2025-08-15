@@ -1,0 +1,111 @@
+---
+export interface Props {
+  background?: 'light' | 'dark' | 'primary' | 'muted';
+  minHeight?: 'screen' | 'auto' | string;
+  scrollable?: boolean;
+  class?: string;
+  [key: string]: any;
+}
+
+const { 
+  background = 'light',
+  minHeight = 'screen',
+  scrollable = false,
+  class: className = '',
+  ...rest 
+} = Astro.props;
+
+const backgroundClasses = {
+  light: 'gsap-panel--light',
+  dark: 'gsap-panel--dark', 
+  primary: 'gsap-panel--primary',
+  muted: 'gsap-panel--muted'
+};
+
+const heightClass = scrollable ? 'gsap-panel--scrollable' : '';
+const minHeightStyle = minHeight === 'screen' ? '' : minHeight === 'auto' ? 'gsap-panel--auto-height' : '';
+
+const classes = `gsap-panel ${backgroundClasses[background]} ${heightClass} ${minHeightStyle} ${className}`.trim();
+---
+
+<section class={classes} {...rest}>
+  <div class="gsap-panel__content">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .gsap-panel {
+    width: 100%;
+    min-height: calc(100vh - 80px); /* Account for header height */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    box-sizing: border-box;
+    padding: var(--space-xl);
+    overflow: hidden;
+  }
+
+  .gsap-panel__content {
+    width: 100%;
+    max-width: var(--container-lg);
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Background variants */
+  .gsap-panel--light {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  .gsap-panel--dark {
+    background-color: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+
+  .gsap-panel--primary {
+    background: linear-gradient(135deg, 
+      rgb(var(--orange-500)) 0%, 
+      rgb(var(--orange-600)) 100%
+    );
+    color: var(--color-primary-foreground);
+  }
+
+  .gsap-panel--muted {
+    background-color: var(--color-muted);
+    color: var(--color-foreground);
+  }
+
+  /* Height variants */
+  .gsap-panel--auto-height {
+    min-height: auto;
+    height: auto;
+  }
+
+  .gsap-panel--scrollable {
+    min-height: 300vh;
+    overflow-y: scroll;
+    align-items: flex-start;
+    padding-top: var(--space-4xl);
+  }
+
+  .gsap-panel--scrollable .gsap-panel__content {
+    text-align: left;
+    padding-bottom: var(--space-4xl);
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .gsap-panel {
+      padding: var(--space-lg);
+      min-height: calc(100vh - 60px); /* Smaller header on mobile */
+    }
+
+    .gsap-panel--scrollable {
+      padding-top: var(--space-2xl);
+    }
+  }
+</style>
